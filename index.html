@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>💌 Valentine ?</title>
+  <style>
+    :root{
+      --bg1:#0b0b14;
+      --bg2:#1a1030;
+      --card:#ffffff10;
+      --card2:#ffffff18;
+      --text:#ffffff;
+      --muted:#ffffffb3;
+      --accent:#ff4d8d;
+      --accent2:#ff7ab6;
+      --ok:#44d19a;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 24px;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:
+        radial-gradient(1200px 800px at 20% 10%, rgba(255,77,141,.18), transparent 55%),
+        radial-gradient(1000px 700px at 80% 15%, rgba(255,122,182,.18), transparent 50%),
+        radial-gradient(900px 650px at 50% 85%, rgba(120,89,255,.18), transparent 55%),
+        linear-gradient(160deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+      padding: 24px;
+    }
+
+    /* Petits coeurs flottants (décor) */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      opacity:.6;
+    }
+    .heart{
+      position:absolute;
+      width:14px; height:14px;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      transform: rotate(45deg);
+      border-radius: 3px;
+      filter: blur(.1px);
+      animation: floatUp linear infinite;
+    }
+    .heart::before, .heart::after{
+      content:"";
+      position:absolute;
+      width:14px; height:14px;
+      background: inherit;
+      border-radius: 50%;
+    }
+    .heart::before{ left:-7px; top:0; }
+    .heart::after{ left:0; top:-7px; }
+
+    @keyframes floatUp{
+      from{ transform: translateY(110vh) rotate(45deg); opacity:0; }
+      10%{ opacity:1; }
+      to{ transform: translateY(-20vh) rotate(45deg); opacity:0; }
+    }
+
+    .wrap{
+      width:min(980px, 100%);
+      display:grid;
+      grid-template-columns: 1.2fr .9fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    @media (max-width: 860px){
+      .wrap{ grid-template-columns:1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--card), var(--card2));
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .main{
+      padding: 26px 26px 18px;
+    }
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      font-size: 13px;
+      color: var(--muted);
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.14);
+      padding: 8px 12px;
+      border-radius: 999px;
+    }
+    .title{
+      margin: 14px 0 8px;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .title .accent{
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+      font-weight: 800;
+    }
+    .subtitle{
+      margin:0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .messageBox{
+      background: rgba(0,0,0,.16);
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      padding: 18px;
+      min-height: 110px;
+    }
+    .question{
+      margin:0;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .hint{
+      margin:10px 0 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .actions{
+      display:flex;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top: 16px;
+    }
+    button{
+      border:0;
+      padding: 12px 16px;
+      border-radius: 14px;
+      font-weight: 700;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+      user-select:none;
+    }
+    button:active{ transform: translateY(1px) scale(.99); }
+
+    .btnYes{
+      background: linear-gradient(90deg, var(--ok), #7ef0c6);
+      color:#07110c;
+      flex:1;
+      min-width: 160px;
+    }
+    .btnNo{
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.18);
+      color: var(--text);
+      flex:1;
+      min-width: 160px;
+    }
+    .btnNo:hover{ filter: brightness(1.08); }
+    .btnYes:hover{ filter: brightness(1.03); }
+
+    .side{
+      display:flex;
+      flex-direction:column;
+    }
+    .gallery{
+      padding: 18px;
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+    }
+    .galleryTop{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+    }
+    .galleryTitle{
+      margin:0;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing:.02em;
+    }
+    .upload{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .upload input{
+      display:none;
+    }
+    .upload label{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      background: rgba(255,255,255,.10);
+      border: 1px solid rgba(255,255,255,.16);
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 14px;
+      cursor:pointer;
+      font-weight: 700;
+      font-size: 13px;
+      transition: filter .12s ease, transform .12s ease;
+    }
+    .upload label:hover{ filter: brightness(1.08); }
+    .upload small{
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap:10px;
+    }
+    .ph{
+      aspect-ratio: 4/3;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(400px 220px at 20% 20%, rgba(255,77,141,.22), transparent 55%),
+        radial-gradient(360px 240px at 70% 30%, rgba(255,122,182,.18), transparent 55%),
+        rgba(0,0,0,.14);
+      overflow:hidden;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color: rgba(255,255,255,.7);
+      font-weight: 700;
+      font-size: 12px;
+    }
+    .ph img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+      display:block;
+    }
+
+    .footer{
+      padding: 0 26px 22px;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .link{
+      color: var(--muted);
+      text-decoration:none;
+      border-bottom: 1px dashed rgba(255,255,255,.35);
+    }
+    .toast{
+      position:fixed;
+      left:50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: rgba(0,0,0,.55);
+      border: 1px solid rgba(255,255,255,.15);
+      color: #fff;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .18s ease, transform .18s ease;
+      backdrop-filter: blur(8px);
+    }
+    .toast.show{
+      opacity:1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+
+    /* petit effet "romantique" sur le titre */
+    .spark{
+      position:absolute;
+      right:-40px; top:-40px;
+      width:160px; height:160px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,77,141,.35), transparent 60%);
+      filter: blur(1px);
+      transform: rotate(12deg);
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts"></div>
+
+  <div class="wrap">
+    <!-- Carte principale -->
+    <section class="card">
+      <div class="spark"></div>
+      <div class="main">
+        <div class="badge">💘 Petite question importante</div>
+        <h1 class="title">
+          Veux-tu être <span class="accent">ma Valentine</span> ?
+        </h1>
+        <p class="subtitle">
+          Promis… j’ai prévu des bonnes vibes, de l’attention, et des sourires. 😌
+        </p>
+
+        <div class="messageBox">
+          <p class="question" id="questionText">
+            Alors… tu me dis oui ? 🥺👉👈
+          </p>
+          <p class="hint" id="hintText">
+            (Clique sur un bouton 👇)
+          </p>
+        </div>
+
+        <div class="actions" id="actions">
+          <button class="btnYes" id="btnYes">Oui 💖</button>
+          <button class="btnNo" id="btnNo">Non 🙈</button>
+        </div>
+      </div>
+
+      <div class="footer">
+        <span>✨ Design romantique & moderne</span>
+        <a class="link" href="#" id="resetLink">Recommencer</a>
+      </div>
+    </section>
+
+    <!-- Carte images -->
+    <aside class="card side">
+      <div class="gallery">
+        <div class="galleryTop">
+          <p class="galleryTitle">📷 Tes images (optionnel)</p>
+          <div class="upload">
+            <input type="file" id="imgInput" accept="image/*" multiple />
+            <label for="imgInput">Ajouter des images</label>
+            <small>2–6 images c’est parfait</small>
+          </div>
+        </div>
+
+        <div class="grid" id="grid">
+          <div class="ph">Image 1</div>
+          <div class="ph">Image 2</div>
+          <div class="ph">Image 3</div>
+          <div class="ph">Image 4</div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================
+    // CONFIG (à personnaliser)
+    // =========================
+    const YOUR_EMAIL = "tonmail@example.com"; // <-- mets ton email ici
+    const GIRL_NAME = ""; // ex: "Sarah" (optionnel)
+    const PAGE_TITLE = "Valentine 💌"; // sujet email
+
+    // Messages quand elle clique "Non"
+    const convinceMessages = [
+      "Aïe… ça fait un peu mal 😭 Tu es sûre sûre ?",
+      "Ok… mais imagine: une sortie, un dessert, et toi qui souris 😌",
+      "Je promets d’être adorable. Et j’ai de très bons arguments 👀",
+      "Dernière chance… sinon je vais devoir sortir le mode “mignon ultime” 🥺",
+      "Bon… je retire le bouton Non alors 😌💘"
+    ];
+
+    // Message final quand elle dit Oui
+    const yesMessage = () => {
+      const who = GIRL_NAME ? GIRL_NAME + ", " : "";
+      return `YEEEES !! 💖 ${who}tu viens de rendre ma journée incroyable 😭✨`;
+    };
+
+    // =========================
+    // UI helpers
+    // =========================
+    const q = (sel) => document.querySelector(sel);
+    const questionText = q("#questionText");
+    const hintText = q("#hintText");
+    const btnYes = q("#btnYes");
+    const btnNo = q("#btnNo");
+    const actions = q("#actions");
+    const resetLink = q("#resetLink");
+    const toast = q("#toast");
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    // =========================
+    // Coeurs animés (décor)
+    // =========================
+    const heartsWrap = q("#hearts");
+    function spawnHearts(){
+      const count = 18;
+      for(let i=0;i<count;i++){
+        const h = document.createElement("div");
+        h.className = "heart";
+        const left = Math.random()*100;
+        const size = 10 + Math.random()*14;
+        const dur = 6 + Math.random()*10;
+        const delay = Math.random()*6;
+        h.style.left = left + "vw";
+        h.style.width = size + "px";
+        h.style.height = size + "px";
+        h.style.animationDuration = dur + "s";
+        h.style.animationDelay = delay + "s";
+        h.style.opacity = 0.2 + Math.random()*0.8;
+        heartsWrap.appendChild(h);
+      }
+    }
+    spawnHearts();
+
+    // =========================
+    // Galerie images
+    // =========================
+    const imgInput = q("#imgInput");
+    const grid = q("#grid");
+
+    imgInput.addEventListener("change", () => {
+      const files = Array.from(imgInput.files || []);
+      if(!files.length) return;
+
+      // limite douce
+      const max = 6;
+      const selected = files.slice(0, max);
+
+      // reset grid
+      grid.innerHTML = "";
+
+      selected.forEach((file, idx) => {
+        const url = URL.createObjectURL(file);
+        const cell = document.createElement("div");
+        cell.className = "ph";
+        const img = document.createElement("img");
+        img.src = url;
+        img.alt = "Image " + (idx+1);
+        cell.appendChild(img);
+        grid.appendChild(cell);
+      });
+
+      showToast("Images ajoutées 💖");
+    });
+
+    // =========================
+    // Logique Oui/Non
+    // =========================
+    let noCount = 0;
+    let lockedYesOnly = false;
+
+    function renderButtons(){
+      actions.innerHTML = "";
+
+      const yes = document.createElement("button");
+      yes.className = "btnYes";
+      yes.id = "btnYes";
+      yes.textContent = "Oui 💖";
+      yes.addEventListener("click", onYes);
+
+      actions.appendChild(yes);
+
+      if(!lockedYesOnly){
+        const no = document.createElement("button");
+        no.className = "btnNo";
+        no.id = "btnNo";
+        no.textContent = "Non 🙈";
+        no.addEventListener("click", onNo);
+        actions.appendChild(no);
+      }
+    }
+
+    function onNo(){
+      noCount++;
+
+      const idx = Math.min(noCount - 1, convinceMessages.length - 1);
+      questionText.textContent = convinceMessages[idx];
+
+      hintText.textContent = noCount >= 5
+        ? "Ok ok… maintenant tu n’as plus qu’un choix 😌"
+        : "Réfléchis bien… 😌";
+
+      // Après 5 "Non", on garde seulement Oui
+      if(noCount >= 5){
+        lockedYesOnly = true;
+        renderButtons();
+      } else {
+        // petit effet: déplacer légèrement le bouton Non (fun)
+        const noBtn = document.querySelector(".btnNo");
+        if(noBtn){
+          const dx = (Math.random()*16 - 8);
+          const dy = (Math.random()*10 - 5);
+          noBtn.style.transform = `translate(${dx}px, ${dy}px)`;
+        }
+      }
+    }
+
+    function onYes(){
+      questionText.textContent = yesMessage();
+      hintText.textContent = "Je viens de t’envoyer un petit message (selon la méthode choisie). 💌";
+
+      lockedYesOnly = true;
+      renderButtons();
+      showToast("Elle a dit OUI 💘");
+
+      // ========= OPTION A: mailto (zéro service) =========
+      // Ouvre l'app mail de l'utilisateur avec un email pré-rempli vers toi.
+      // Tu seras informé SI elle envoie l'email.
+      const subject = encodeURIComponent(PAGE_TITLE + " : Elle a dit OUI 💖");
+      const body = encodeURIComponent(
+        `Bonne nouvelle 😭💘\n\nElle vient de cliquer OUI sur ta page Valentine.\n\nDate: ${new Date().toLocaleString()}`
+      );
+      window.location.href = `mailto:${YOUR_EMAIL}?subject=${subject}&body=${body}`;
+
+      // ========= OPTION B: EmailJS (vrai envoi automatique) =========
+      // 1) Crée un compte EmailJS, connecte un service (Gmail/Outlook)
+      // 2) Crée un template (ex: "template_valentine")
+      // 3) Décommente ci-dessous + remplis les IDs
+      /*
+      sendWithEmailJS({
+        to_email: YOUR_EMAIL,
+        from_name: "Valentine Page",
+        message: `Elle a cliqué OUI 💖 (${new Date().toLocaleString()})`
+      });
+      */
+    }
+
+    function reset(){
+      noCount = 0;
+      lockedYesOnly = false;
+      questionText.textContent = "Alors… tu me dis oui ? 🥺👉👈";
+      hintText.textContent = "(Clique sur un bouton 👇)";
+      renderButtons();
+      showToast("Reset ✨");
+    }
+
+    renderButtons();
+    resetLink.addEventListener("click", (e) => { e.preventDefault(); reset(); });
+
+    // ========== EmailJS helper (optionnel) ==========
+    // Tu dois ajouter le script EmailJS + tes clés si tu utilises l'option B.
+    /*
+    function loadEmailJSScript(){
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+        s.onload = resolve;
+        s.onerror = reject;
+        document.head.appendChild(s);
+      });
+    }
+
+    async function initEmailJS(){
+      await loadEmailJSScript();
+      emailjs.init("YOUR_PUBLIC_KEY");
+    }
+
+    async function sendWithEmailJS(params){
+      // Assure-toi d'avoir appelé initEmailJS() au chargement
+      try{
+        await emailjs.send("YOUR_SERVICE_ID", "YOUR_TEMPLATE_ID", params);
+        showToast("Email envoyé ✅");
+      }catch(err){
+        console.error(err);
+        showToast("Échec envoi email ❌");
+      }
+    }
+    */
+  </script>
+</body>
+</html>
